@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Video Styler</title>
+    <meta name="description" content="Video Styler">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body class="wrapper">
+
+    <header data-i18n>extension_title</header>
+    <main>
+
+        <section class="config">
+            <div class="switch" id="switch">
+                <div class="switch-on" data-i18n>settings_enable</div>
+                <div class="switch-off" data-i18n>settings_disable</div>
+            </div>
+
+            <div class="setting" data-type="%" data-default="100" data-filter="brightness">
+                <div class="setting__title">
+                    <span data-i18n>settings_brightness</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="300">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="%" data-default="100" data-filter="contrast">
+                <div class="setting__title">
+                    <span data-i18n>settings_contrast</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="300">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="%" data-default="100" data-filter="saturate">
+                <div class="setting__title">
+                    <span data-i18n>settings_saturate</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="300">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="%" data-default="0" data-filter="grayscale">
+                <div class="setting__title">
+                    <span data-i18n>settings_grayscale</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="100">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="%" data-default="0" data-filter="invert">
+                <div class="setting__title">
+                    <span data-i18n>settings_invert</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="100">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="%" data-default="0" data-filter="sepia">
+                <div class="setting__title">
+                    <span data-i18n>settings_sepia</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="100">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="deg" data-default="0" data-filter="hue-rotate">
+                <div class="setting__title">
+                    <span data-i18n>settings_hue_rotate</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="360">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting" data-type="px" data-default="0" data-filter="blur">
+                <div class="setting__title">
+                    <span data-i18n>settings_blur</span>
+                    <span class="setting__reset"></span>
+                </div>
+                <input tabindex="-1" class="setting__inp" type="range" min="0" max="50">
+                <span class="setting__val"></span>
+            </div>
+
+            <div class="setting-svg">
+                <div class="setting__title">
+                    <span data-i18n>svg_filter</span>
+                </div>
+                <div class="settings__configure">
+                    <select tabindex="-1" id="svg-select-settings">
+                        <option value="off" data-i18n>svg_disabled</option>
+                    </select>
+                    <button type="button" tabindex="-1" id="svg-config-button" data-i18n>svg_configure</button>
+                </div>
+            </div>
+
+            <button type="button" tabindex="-1" class="reset-all" id="reset" data-i18n>settings_reset_all</button>
+
+            <div id="svg-config" class="svg-config">
+                <div class="svg-title" data-i18n>svg_title</div>
+
+                <div id="svg-wrapper" class="svg-wrapper">
+                    <div class="svg-menu svg-wrapper-blur">
+                        <span class="svg-subtitle" data-i18n>svg_selected</span>
+                        <select tabindex="-1" id="svg-select-config">
+                        </select>
+                    </div>
+                    <div class="svg-menu svg-wrapper-blur">
+                        <button type="button" tabindex="-1" id="svg-del" class="svg-del" data-i18n>svg_delete</button>
+                        <button type="button" tabindex="-1" id="svg-reset" class="svg-reset" data-i18n>svg_reset</button>
+                        <button type="button" tabindex="-1" id="svg-rename" data-i18n>svg_rename</button>
+                        <button type="button" tabindex="-1" id="svg-new" data-i18n>svg_create</button>
+                    </div>
+                    <div class="svg-code svg-wrapper-blur">
+                        <code>&lt;filter&gt;</code>
+                        <textarea tabindex="-1" spellcheck="false" id="svg-filter-value"></textarea>
+                        <code>&lt;/filter&gt;</code>
+                    </div>
+                    <div class="svg-menu svg-wrapper-blur">
+                        <button type="button" tabindex="-1" class="svg-save" id="svg-save" data-i18n>svg_save</button>
+                    </div>
+
+                    <div class="svg-create-block">
+                        <div class="svg-menu">
+                            <span class="svg-subtitle" data-i18n>svg_popup_title</span>
+                            <input tabindex="-1" type="text" id="svg-create-input" />
+                        </div>
+                        <div class="svg-menu">
+                            <button type="button" tabindex="-1" id="svg-create-button" class="button-bigger svg-create-button" data-i18n>svg_popup_create</button>
+                            <button type="button" tabindex="-1" id="svg-rename-button" class="button-bigger svg-rename-button" data-i18n>svg_popup_save</button>
+                            <button type="button" tabindex="-1" id="svg-create-cancel" class="button-bigger" data-i18n>svg_popup_cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="svg-message" class="svg-message">
+                    <span class="svg-message__saved" data-i18n>svg_msg_saved</span>
+                    <span class="svg-message__deleted" data-i18n>svg_msg_deleted</span>
+                    <span class="svg-message__reset" data-i18n>svg_msg_reset</span>
+                    <span class="svg-message__renamed" data-i18n>svg_msg_renamed</span>
+                    <span class="svg-message__created" data-i18n>svg_msg_created</span>
+                </div>
+                <button type="button" tabindex="-1" class="reset-all reset-back" id="go-back" data-i18n>go_back</button>
+            </div>
+
+        </section>
+
+        <section class="notifications" id="notifications" tabindex="0">
+            <div class="notifications__show">
+                <span data-i18n>notifs_open</span>
+            </div>
+            <div class="notifications__header">
+                <div class="notifications__title" data-i18n>notifs_title</div>
+                <div class="notifications__info" id="notificationsInfo">
+                    <div class="notifs-info notifs-info_unread" id="notificationsCount"></div>
+                    <div class="notifs-info notifs-info_unread" data-i18n>notifs_unread</div>
+                    <div class="notifs-info notifs-info_read" data-i18n>notifs_read</div>
+                </div>
+            </div>
+            <div class="notifications__content" id="notificationsContent"></div>
+        </section>
+
+        <ul class="links">
+            <li>
+                <a href="https://chrome.google.com/webstore/detail/bfmgdnjlifbmedglimhnbhgkefanaiep/reviews" target="_blank" data-i18n>links_reviews</a>
+            </li>
+            <li>
+                <a href="https://chrome.google.com/webstore/detail/bfmgdnjlifbmedglimhnbhgkefanaiep/support" target="_blank" data-i18n>links_support</a>
+            </li>
+        </ul>
+
+        <footer>
+            <span id="version"></span>
+            <span>&copy;</span>
+            <span data-i18n>extension_name</span>
+            <a class="footer-label" href="https://ebnull.org/privacy" target="_blank"><img src="/img/ebnull-prod.png" alt="EbNull Production"></a>
+            <a class="footer-label" href="https://www.buymeacoffee.com/ebnull" target="_blank"><img src="/img/buy-me-coffee.webp" alt="Buy Me A Coffee"></a>
+        </footer>
+
+    </main>
+
+    <script type="text/javascript" src="/vendor/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="/vendor/ebnull-notifier.min.js"></script>
+    <script type="text/javascript" src="/vendor/ext-single-page-opener.min.js"></script>
+    <script type="text/javascript" src="/vendor/ext-storage-manager.min.js"></script>
+    <script type="text/javascript" src="popup.js"></script>
+</body>
+
+</html>
